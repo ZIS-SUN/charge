@@ -1,0 +1,27 @@
+# 开发环境配置示例
+# 使用时请复制为 application-dev.yml 并修改相应配置
+
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/evcharge?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: your_password_here
+  
+  redis:
+    host: localhost
+    port: 6379
+    password: your_redis_password_here
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: your-jwt-secret-key-here
+  expiration: 604800000
+
+
+

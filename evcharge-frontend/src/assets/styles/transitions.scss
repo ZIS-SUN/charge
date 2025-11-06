@@ -1,0 +1,240 @@
+/**
+ * 页面过渡动画
+ */
+
+// 淡入淡出
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// 滑动淡入（从下）
+.slide-fade-enter-active {
+  transition: all 0.3s ease;
+}
+
+.slide-fade-leave-active {
+  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+}
+
+.slide-fade-enter-from {
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+.slide-fade-leave-to {
+  transform: translateY(-20px);
+  opacity: 0;
+}
+
+// 滑动淡入（从右）
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-right-enter-from {
+  transform: translateX(20px);
+  opacity: 0;
+}
+
+.slide-right-leave-to {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+// 滑动淡入（从左）
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-left-enter-from {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+.slide-left-leave-to {
+  transform: translateX(20px);
+  opacity: 0;
+}
+
+// 缩放淡入
+.scale-enter-active,
+.scale-leave-active {
+  transition: all 0.3s ease;
+}
+
+.scale-enter-from {
+  transform: scale(0.9);
+  opacity: 0;
+}
+
+.scale-leave-to {
+  transform: scale(1.1);
+  opacity: 0;
+}
+
+// 旋转淡入
+.rotate-enter-active,
+.rotate-leave-active {
+  transition: all 0.3s ease;
+}
+
+.rotate-enter-from {
+  transform: rotate(-5deg) scale(0.9);
+  opacity: 0;
+}
+
+.rotate-leave-to {
+  transform: rotate(5deg) scale(0.9);
+  opacity: 0;
+}
+
+// 列表过渡
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.3s ease;
+}
+
+.list-enter-from {
+  transform: translateY(30px);
+  opacity: 0;
+}
+
+.list-leave-to {
+  transform: translateY(-30px);
+  opacity: 0;
+}
+
+.list-move {
+  transition: transform 0.3s ease;
+}
+
+// 通用动画类
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+// 悬停效果
+.hover-lift {
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.hover-scale {
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.hover-brightness {
+  transition: all 0.3s ease;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+// 加载骨架屏动画
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// 渐进式加载
+.progressive-load {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: progressiveLoad 0.6s ease forwards;
+}
+
+@keyframes progressiveLoad {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 为列表项添加延迟
+@for $i from 1 through 20 {
+  .progressive-load:nth-child(#{$i}) {
+    animation-delay: #{$i * 0.05}s;
+  }
+}

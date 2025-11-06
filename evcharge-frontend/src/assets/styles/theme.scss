@@ -1,0 +1,177 @@
+/**
+ * 鸿蒙设计风格主题配置
+ * 特点：避免蓝紫色，使用自然、温暖的色彩
+ */
+
+:root {
+  /* 主色系 - 绿色为主（代表环保、电动） */
+  --primary-color: #00A870;
+  --primary-light: #2CC990;
+  --primary-dark: #008C5E;
+
+  /* 辅助色 */
+  --secondary-color: #FF9500;  /* 橙色 - 警示、充电中 */
+  --accent-color: #34C759;     /* 明绿 - 成功、可用 */
+
+  /* 状态色 */
+  --success-color: #34C759;
+  --warning-color: #FF9500;
+  --danger-color: #FF3B30;
+  --info-color: #5AC8FA;       /* 浅青色，不是蓝色 */
+
+  /* 中性色 */
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #A1A1A6;
+  --text-white: #FFFFFF;
+
+  /* 背景色 */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F7;
+  --bg-tertiary: #E5E5EA;
+
+  /* 边框色 */
+  --border-color: #D2D2D7;
+  --border-light: #E5E5EA;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+/* Element Plus 主题覆盖 */
+.el-button--primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+
+  &:hover {
+    background-color: var(--primary-light) !important;
+    border-color: var(--primary-light) !important;
+  }
+
+  &:active {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+  }
+}
+
+.el-button--success {
+  background-color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+}
+
+.el-button--warning {
+  background-color: var(--warning-color) !important;
+  border-color: var(--warning-color) !important;
+}
+
+.el-button--danger {
+  background-color: var(--danger-color) !important;
+  border-color: var(--danger-color) !important;
+}
+
+/* 卡片样式 */
+.el-card {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-2px);
+  }
+}
+
+/* 输入框样式 */
+.el-input__wrapper {
+  border-radius: var(--radius-sm) !important;
+}
+
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--primary-color) inset !important;
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--primary-color) inset !important;
+}
+
+/* 表格样式 */
+.el-table {
+  border-radius: var(--radius-md) !important;
+}
+
+/* 通用工具类 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.page-header {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 状态徽章 */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+
+  &.available {
+    background: #E8F5E9;
+    color: var(--success-color);
+  }
+
+  &.charging {
+    background: #FFF3E0;
+    color: var(--warning-color);
+  }
+
+  &.maintenance {
+    background: #FAFAFA;
+    color: var(--text-secondary);
+  }
+
+  &.offline {
+    background: #FFEBEE;
+    color: var(--danger-color);
+  }
+}

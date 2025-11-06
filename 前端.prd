@@ -1,0 +1,185 @@
+确认。以下是正式版本——
+
+---
+
+# 高校校园电动车智能充电平台——前端PRD（Vue3 + Element Plus版）
+
+> **项目类型：** Web前端系统
+> **框架技术：** Vue 3 + Vue Router + Pinia + Axios + Element Plus
+> **接口标准：** RESTful API，对接后端 Spring Boot 服务
+> **系统结构：** 用户端 + 管理端
+> **设计理念：** 简洁、清晰、数据驱动、可视化统计
+
+---
+
+## 一、系统架构
+
+```
+evcharge-frontend/
+├── src/
+│   ├── api/                # Axios接口封装
+│   ├── assets/             # 静态资源
+│   ├── components/         # 公共组件
+│   ├── router/             # 路由配置
+│   ├── store/              # Pinia状态管理
+│   ├── views/
+│   │   ├── user/           # 用户端页面
+│   │   └── admin/          # 管理端页面
+│   ├── utils/              # 工具类
+│   └── App.vue / main.js
+```
+
+---
+
+## 二、系统端口划分
+
+| 端口  | 用户群体   | 功能目标                            |
+| --- | ------ | ------------------------------- |
+| 用户端 | 学生/教职工 | 查看充电站 → 选择桩 → 开始/结束充电 → 查看订单/余额 |
+| 管理端 | 管理人员   | 管理充电桩、用户、费率、订单及统计数据             |
+
+---
+
+## 三、页面与功能设计
+
+### 1. 用户端（9个模块）
+
+| 模块    | 路由                   | 页面描述              | 对接接口                                             |
+| ----- | -------------------- | ----------------- | ------------------------------------------------ |
+| 登录注册  | `/login` `/register` | 登录注册界面，手机号/密码登录   | `/api/auth/login`, `/api/auth/register`          |
+| 首页    | `/home`              | 展示可用充电站列表与充电桩状态概览 | `/api/stations`                                  |
+| 充电桩详情 | `/station/:id`       | 查看站点详情与桩状态        | `/api/stations/{id}/piles`                       |
+| 开始充电  | `/charge/start`      | 用户确认选择桩后点击“开始充电”  | `/api/orders/start`                              |
+| 结束充电  | `/charge/stop`       | 结束充电并显示耗电与费用      | `/api/orders/stop`                               |
+| 我的订单  | `/orders`            | 查看历史充电记录与状态       | `/api/orders/my`                                 |
+| 钱包中心  | `/wallet`            | 显示余额与充值记录         | `/api/balance/recharge`, `/api/recharge-records` |
+| 反馈中心  | `/feedback`          | 提交意见或问题           | `/api/feedback`                                  |
+| 个人中心  | `/profile`           | 查看与修改个人资料、退出登录    | `/api/user/profile`                              |
+
+**页面原型文字说明：**
+
+* 首页顶部：Banner（校园图），下方为充电站卡片（名称、剩余桩数、状态灯）。
+* 充电详情页：左侧地图定位（静态图片），右侧为桩列表。
+* 钱包页：余额数字 + “充值”按钮，弹窗输入金额。
+* 订单页：表格展示（订单编号、时间段、费用、状态）。
+* 所有列表页支持分页与状态筛选。
+
+---
+
+### 2. 管理端（8个模块）
+
+| 模块    | 路由                 | 页面描述               | 对接接口                         |
+| ----- | ------------------ | ------------------ | ---------------------------- |
+| 登录页   | `/admin/login`     | 管理员账号登录            | `/admin/auth/login`          |
+| 仪表盘   | `/admin/dashboard` | 展示统计图表（充电量、订单数、收益） | `/admin/dashboard/stats`     |
+| 用户管理  | `/admin/users`     | 用户查询、禁用启用          | `/admin/users`               |
+| 充电站管理 | `/admin/stations`  | 站点增删改查             | `/admin/stations`            |
+| 充电桩管理 | `/admin/piles`     | 修改桩状态（空闲/维护）       | `/admin/piles/{id}/status`   |
+| 订单管理  | `/admin/orders`    | 查看所有订单             | `/admin/orders`              |
+| 费率管理  | `/admin/rates`     | 调整峰谷平电价            | `/admin/rates`               |
+| 反馈管理  | `/admin/feedback`  | 回复用户反馈             | `/admin/feedback/{id}/reply` |
+
+**页面原型文字说明：**
+
+* 仪表盘：ECharts展示月度充电量折线图、收益柱状图、充电桩使用率饼图。
+* 用户管理：表格带搜索框、分页、禁用按钮。
+* 充电桩管理：卡片视图，状态颜色区分（绿=空闲、黄=充电中、灰=维护）。
+* 费率管理：表格编辑单元格，直接修改每度电价并提交保存。
+* 反馈管理：显示用户留言，管理员点击“回复”按钮弹窗输入答复。
+
+---
+
+## 四、组件设计
+
+| 组件名                  | 功能          | 使用场景     |
+| -------------------- | ----------- | -------- |
+| `StationCard.vue`    | 展示充电站信息     | 用户首页     |
+| `PileStatus.vue`     | 充电桩状态灯      | 充电详情页    |
+| `OrderTable.vue`     | 通用订单表格组件    | 用户端与后台共享 |
+| `RechargeDialog.vue` | 弹窗充值        | 钱包页      |
+| `ChartPanel.vue`     | 封装ECharts组件 | 管理端仪表盘   |
+
+---
+
+## 五、状态管理（Pinia Store）
+
+| Store 名称          | 内容              | 说明      |
+| ----------------- | --------------- | ------- |
+| `useUserStore`    | 登录状态、用户信息、token | 登录全局控制  |
+| `useStationStore` | 充电站与桩数据缓存       | 减少接口调用  |
+| `useOrderStore`   | 当前订单状态、充电计时     | 前端倒计时逻辑 |
+
+---
+
+## 六、接口调用封装（api模块）
+
+示例：
+
+```js
+// api/orders.js
+import request from '@/utils/request'
+
+export function startCharging(data) {
+  return request.post('/api/orders/start', data)
+}
+
+export function stopCharging(data) {
+  return request.post('/api/orders/stop', data)
+}
+```
+
+全局Axios配置：
+
+```js
+axios.defaults.baseURL = '/api'
+axios.interceptors.request.use(config => {
+  const token = localStorage.getItem('token')
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+```
+
+---
+
+## 七、交互逻辑重点
+
+1. **登录逻辑：** 登录成功后存储JWT → 跳转首页或后台首页。
+2. **充电状态轮询：** 前端每30秒轮询订单状态更新剩余时间。
+3. **余额校验：** 启动充电前请求 `/api/user/profile` 校验余额充足。
+4. **订单完成弹窗：** 完成充电后展示用电量、费用、余额变化。
+5. **管理员费率修改：** 编辑电价后立即更新缓存并刷新仪表盘。
+
+---
+
+## 八、UI与色彩风格
+
+* 主色调：#2B6CB0（蓝）+ 白色背景
+* 字体：思源黑体 / Roboto
+* 页面布局：顶部导航 + 左侧菜单栏 + 内容卡片区
+* 图标库：Element Plus 内置图标集
+* 按钮风格：圆角 + 阴影 + 状态色（成功绿、警告黄、错误红）
+
+---
+
+## 九、前端开发进度计划
+
+| 周次  | 内容                  |
+| --- | ------------------- |
+| 第1周 | 项目初始化、登录注册、全局路由配置   |
+| 第2周 | 用户端首页、充电站与充电桩页面     |
+| 第3周 | 钱包与订单模块开发、Axios接口封装 |
+| 第4周 | 管理端基础页面（登录、仪表盘）     |
+| 第5周 | 管理端管理功能（用户、桩、费率、反馈） |
+| 第6周 | ECharts数据可视化整合      |
+| 第7周 | 系统联调、测试、优化交互        |
+| 第8周 | UI细化、美化、论文截图准备      |
+
+---
+
+**文档版本：v1.0**
+**更新日期：2025-11-05**
+**适用对象：前端开发与项目答辩展示**
+
+---
+
+是否希望我继续为该系统编写一份《系统架构与部署说明（含Nginx + MySQL + Spring Boot + Vue）》？

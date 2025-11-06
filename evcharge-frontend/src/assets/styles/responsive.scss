@@ -1,0 +1,344 @@
+/**
+ * 响应式工具类
+ * 适配移动端、平板和桌面端
+ */
+
+// 断点定义
+$breakpoint-xs: 480px;
+$breakpoint-sm: 768px;
+$breakpoint-md: 1024px;
+$breakpoint-lg: 1280px;
+$breakpoint-xl: 1536px;
+
+// 混合宏：媒体查询
+@mixin mobile {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-sm) and (max-width: #{$breakpoint-md - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin large-desktop {
+  @media (min-width: $breakpoint-lg) {
+    @content;
+  }
+}
+
+// 容器宽度
+.container-xs {
+  max-width: $breakpoint-xs;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.container-sm {
+  max-width: $breakpoint-sm;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.container-md {
+  max-width: $breakpoint-md;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-lg {
+  max-width: $breakpoint-lg;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-xl {
+  max-width: $breakpoint-xl;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+// 响应式显示/隐藏
+.mobile-only {
+  @include tablet {
+    display: none !important;
+  }
+  @include desktop {
+    display: none !important;
+  }
+}
+
+.tablet-only {
+  @include mobile {
+    display: none !important;
+  }
+  @include desktop {
+    display: none !important;
+  }
+}
+
+.desktop-only {
+  @include mobile {
+    display: none !important;
+  }
+  @include tablet {
+    display: none !important;
+  }
+}
+
+.mobile-tablet-only {
+  @include desktop {
+    display: none !important;
+  }
+}
+
+.tablet-desktop-only {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+// 响应式间距
+.responsive-padding {
+  padding: 24px;
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.responsive-margin {
+  margin: 24px;
+
+  @include mobile {
+    margin: 16px;
+  }
+}
+
+// 响应式字体大小
+.responsive-text-xl {
+  font-size: 32px;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+.responsive-text-lg {
+  font-size: 24px;
+
+  @include mobile {
+    font-size: 20px;
+  }
+}
+
+.responsive-text-md {
+  font-size: 18px;
+
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+.responsive-text-sm {
+  font-size: 14px;
+
+  @include mobile {
+    font-size: 12px;
+  }
+}
+
+// 响应式网格
+.responsive-grid {
+  display: grid;
+  gap: 24px;
+
+  &.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @include mobile {
+    gap: 16px;
+  }
+}
+
+// 响应式弹性布局
+.responsive-flex {
+  display: flex;
+  gap: 24px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+// 移动端触摸优化
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 安全区域适配（iPhone刘海屏等）
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+// 移动端卡片样式优化
+.mobile-card {
+  @include mobile {
+    border-radius: 0 !important;
+    margin-left: -16px;
+    margin-right: -16px;
+    box-shadow: none !important;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+}
+
+// 移动端表格响应式
+.responsive-table {
+  @include mobile {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    table {
+      min-width: 600px;
+    }
+  }
+}
+
+// 滚动容器
+.scroll-container {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+
+    &:hover {
+      background: var(--text-tertiary);
+    }
+  }
+}
+
+// 固定定位元素移动端优化
+.mobile-fixed {
+  @include mobile {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 100;
+  }
+}
+
+// 移动端全屏
+.mobile-fullscreen {
+  @include mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    background: var(--bg-primary);
+  }
+}
+
+// 响应式按钮组
+.responsive-button-group {
+  display: flex;
+  gap: 12px;
+
+  @include mobile {
+    flex-direction: column;
+
+    .el-button {
+      width: 100%;
+    }
+  }
+}
+
+// 移动端优化的输入框
+.mobile-input {
+  @include mobile {
+    font-size: 16px !important; // 防止iOS自动缩放
+  }
+}
+
+// 移动端表单
+.mobile-form {
+  @include mobile {
+    .el-form-item {
+      margin-bottom: 20px;
+    }
+
+    .el-form-item__label {
+      text-align: left;
+      padding-bottom: 8px;
+    }
+  }
+}
